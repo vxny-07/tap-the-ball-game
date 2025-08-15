@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tap the Ball Game</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #222;
+      color: white;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+    #score {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      font-size: 24px;
+    }
+    #ball {
+      width: 60px;
+      height: 60px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+      cursor: pointer;
+      transition: top 0.3s, left 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <div id="score">Score: 0</div>
+  <div id="ball"></div>
+
+  <script>
+    const ball = document.getElementById("ball");
+    const scoreBoard = document.getElementById("score");
+    let score = 0;
+
+    function moveBall() {
+      const maxX = window.innerWidth - 60;
+      const maxY = window.innerHeight - 60;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      ball.style.left = x + "px";
+      ball.style.top = y + "px";
+    }
+
+    ball.addEventListener("click", () => {
+      score++;
+      scoreBoard.textContent = "Score: " + score;
+      moveBall();
+    });
+
+    moveBall();
+  </script>
+</body>
+</html>
